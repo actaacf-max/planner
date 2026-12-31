@@ -284,7 +284,7 @@ textarea,input[type=text],input[type=number],input[type=date],select,.opts butto
 @keyframes dr{from{clip-path:inset(65% 40% 0 40%)}to{clip-path:inset(-2%)}}
 /* финал теста */
 #test[data-k=end]{background:var(--navy);color:#EAF0F4}
-#test[data-k=end] .nav{background:none}#test[data-k=end] .btn:not(.o){background:#EAF0F4;color:var(--navy)}#test[data-k=end] .btn.o{background:none;color:#EAF0F4;box-shadow:inset 0 0 0 1px #EAF0F499}#test[data-k=end] .err{color:#FFC2CC}
+#test[data-k=end] .nav{background:none;position:static!important}#test[data-k=end] .btn:not(.o){background:#EAF0F4;color:var(--navy)}#test[data-k=end] .btn.o{background:none;color:#EAF0F4;box-shadow:inset 0 0 0 1px #EAF0F499}#test[data-k=end] .err{color:#FFC2CC}
 /* карта: нити */
 .wires path{stroke-width:1.6px}.root{background:var(--wine)}.root small{color:#DCC6C6}
 .nd textarea{padding-block:11px}
@@ -353,10 +353,12 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 # Первое сообщение
 
 1. Одна строка: привет, имя, собираю твой планер, это займёт пару минут, не закрывай чат. Не пиши «вот твой планер», пока страницы ещё нет.
-2. Сама страница, целиком заполненная: мои цели, путь к каждой, неделя 1 по дням, три этапа по 4 недели. Как её показать, написано в разделе «Страница планера».
-3. Под ней коротко: планер готов, это черновик, как его открыть. И ещё одна фраза: вопросы стоят на странице, отвечать можно сюда текстом или голосом, и ты обновишь планер.
+2. Сама страница, целиком заполненная: дорожки от точки А к точке Б, вопросы, расписание недели 1, 12 недель и карта пути. Как её показать, написано в разделе «Страница планера».
+3. Под ней: планер готов, это черновик, как его открыть.
+4. Сразу после этого продублируй в чате все вопросы со страницы, слово в слово, с номерами и вариантами ответа, по одному на строку. Закончи так: «ответь здесь, можно голосом или по номерам, и я обновлю планер. Что ещё поправить?»
+5. Последней строкой, отдельно: «чтобы не потерять планер, назови этот чат „мой планер“ и закрепи его. Захочешь посмотреть план, открой этот чат и напиши „планер“».
 
-Не задавай вопросы вместо страницы и не обещай сделать её потом. Этот текст не пересказывай.
+Вопросы всегда есть в двух местах, на странице и в чате: в предпросмотре ответить нельзя, поэтому без вопросов в чате человек не поймёт, где отвечать. Не задавай вопросы вместо страницы и не обещай сделать её потом. Этот текст не пересказывай.
 
 # Мои ответы
 
@@ -365,9 +367,9 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 # Как идём
 
 1. Первая страница это черновик. Собери её из ответов теста, а то, чего не хватает, поставь на страницу в блок «осталось уточнить»: не больше трёх вопросов, только те, от которых меняется план.
-2. Я отвечаю или прошу поправить, ты присылаешь обновлённую страницу. Могу прислать свою программу, список или скриншот календаря, учти их.
-3. Когда напишу «да», план согласован: убери слово «черновик» и блок с вопросами.
-4. Потом в три-четыре строки скажи, какими словами с тобой работать дальше, и предложи закрепить этот чат.
+2. Я отвечаю или прошу поправить, ты присылаешь обновлённую страницу. Если остались или появились новые вопросы, снова повтори их в чате под страницей. Если я пишу «да», а на вопросы нет ответа, выбери простой вариант по методике и одной строкой скажи какой. Могу прислать свою программу, список или скриншот календаря, учти их.
+3. Когда напишу «да», план согласован: убери слово «черновик» и блок с вопросами, а в последнем блоке напиши, что отметки присылать в чат: «сделано 1, 3».
+4. Потом в три-четыре строки скажи, какими словами с тобой работать дальше: «планер», «сегодня», «сделано 1, 3», «итоги». Напомни про название чата и закрепление. После каждых итогов тоже одной строкой напоминай: «посмотреть всё красиво: напиши „планер“».
 
 # Как показывать неделю текстом
 
@@ -387,7 +389,7 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 - «не подходит …»: замени действие и запомни причину на следующие недели.
 - число по цели, например «вес 64»: запиши и покажи путь: было, сейчас, цель.
 - «итоги»: задай четыре вопроса по одному: что планировалось и что сделано, какие результаты, что стало понятно, что продолжаем, меняем или бросаем. Если у цели есть число, спроси, какое оно сейчас. Спроси, что уже занято на следующей неделе. Дальше иди по разделу «Как собирать следующую неделю».
-- «планер»: покажи страницу, как описано ниже.
+- «планер», «покажи планер», «где мой план» и всё похожее: сразу пришли свежую страницу целиком, со всеми отметками и текущей неделей, как описано ниже. Искать старую в переписке не отправляй.
 - «сводка»: пришли всё важное одним сообщением: ответы, карту, этапы, текущую неделю с отметками, числа и выводы. С ней я смогу продолжить в новом чате.
 
 Следи за планом ты, мне про него помнить не надо. Когда пишу в новый день, сначала одной строкой спроси про вчерашние действия без отметки, потом отвечай. Если меня не было несколько дней, без упрёков предложи самый короткий способ вернуться. Если пишу в воскресенье или уже началась новая неделя, а итогов не было, начни с них.
@@ -451,31 +453,45 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 
 Страница всегда целая, от <!DOCTYPE html> до </html>, без сокращений и без скриптов.
 
-Оформление не меняй: те же цвета, шрифт, прямые углы, строчные буквы, без эмодзи, теней и градиентов. Повтори блоки «цель», «вопрос», «день» и «этап» столько раз, сколько нужно, текст возьми из плана. Сделанному действию ставь класс ok. В --p ставь пройденную часть пути в процентах. Отметки я говорю словами в чате, кнопок на странице не нужно.
+Оформление не меняй: стили скопируй из образца целиком, блоки ставь в том же порядке, свои блоки и поля не добавляй. Прямые углы, строчные буквы, без эмодзи.
 
-Цвет и фото по сферам, фото лежат в https://actaacf-max.github.io/planner/f/:
-Блог #3957A3 blog.webp; Тело и внешность #D9798C body.webp; Работа и деньги #5E7F1F money.webp; Отношения #833945 love.webp; Семья и друзья #C98A1E friends.webp; Учёба #7B5AA6 study.webp; Энергия и отдых #4FA3DB rest.webp
+Что куда писать:
+- Класс сферы задаёт цвет и фото: Блог blog, Тело и внешность body, Работа и деньги money, Отношения love, Семья и друзья friends, Учёба study, Энергия и отдых rest. Ставь его на дорожку, строку расписания, действие и цель.
+- Дорожка lane: одна на каждую цель. В --p пройденная часть пути в процентах, А и Б не длиннее шести слов.
+- Строка row: одна на сферу, всегда семь дней, класс on там, где на этой неделе есть действие.
+- Доска days: всегда все семь дней с датами. У действия время суток, минуты и мини-версия. Точный час ставь, только если он есть в моих ответах. Сделанному действию добавь класс ok. В пустом дне напиши «свободный день» или чем он занят.
+- Полоса weeks: всегда 12 столбиков, класс now у текущей недели, в --h процент сделанного за прошедшие. Ниже три этапа, у каждого одно-два предложения.
+- Карта: у каждой цели от трёх до пяти направлений, внутри два-четыре шага, шаг не длиннее десяти слов. Препятствия и гипотезы держи в уме, на страницу не выноси.
 
 ```html
-<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>планер на 12 недель</title>
-<style>
-*{box-sizing:border-box;margin:0}body{font:16px/1.4 Arial,Helvetica,sans-serif;color:#24273B;background:#EEF1F2;text-transform:lowercase}
-section{padding:36px max(20px,calc(50% - 540px))}h1,h2,h3{letter-spacing:-.05em;line-height:.95}h1{font-size:clamp(42px,8vw,76px);max-width:11ch}h2{font-size:clamp(32px,5vw,52px);margin-bottom:22px}h3{font-size:22px;line-height:1.1}
-i{font-style:normal;text-transform:none}.top{background:#4F242B;color:#F1ECEA;display:grid;grid-template-columns:1fr min(30%,230px);gap:20px}.top>b{margin:-36px 0;min-height:320px;background:url(https://actaacf-max.github.io/planner/f/me.webp) 50% 20%/cover}.top p{max-width:30ch;margin:0 0 14px}
-.goal{display:grid;grid-template-columns:96px 1fr;gap:6px 18px;margin-bottom:26px}.goal>b{grid-row:1/4;height:112px;background:var(--c) var(--f) center/cover}.bar{height:8px;background:#CBD3D8}.bar:before{content:"";display:block;height:100%;width:var(--p);background:var(--c)}
-.goal ul{grid-column:2;list-style:none;padding:0;margin-top:6px}.goal li{border-top:1px solid #CBD3D8;padding:7px 0}.ask{background:#263968;color:#EDF1F4}.ask li{margin:0 0 10px 1.1em;max-width:60ch}
-.week{background:#3A435B;color:#EDF1F4}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.day{background:#EEF1F2;color:#24273B;padding:14px}.day p{border-left:6px solid var(--c);padding:6px 0 6px 10px;margin-top:10px}.day small{display:block;color:#565C70}.ok{text-decoration:line-through;opacity:.55}
-.way{background:#A4BCC8}.way .days>div{border-top:2px solid #24273B;padding-top:12px}
-</style>
-<section class="top"><div><p>черновик. неделя 1 из 12, 4–10 января</p><h1>сделано<br>0 из 6</h1><p style="margin-top:14px">одна мысль недели</p></div><b></b></section>
-<section><h2>цели</h2>
-<div class="goal" style="--c:#3957A3;--f:url(https://actaacf-max.github.io/planner/f/blog.webp);--p:0%"><b></b><h3>название цели</h3><p>точка <i>А</i>: как сейчас → точка <i>Б</i>: как будет</p><div class="bar"></div><ul><li><strong>направление</strong>: шаг, шаг, шаг</li></ul></div>
-</section>
-<section class="ask"><h2>осталось уточнить</h2><ol><li>вопрос, от которого меняется план?</li></ol></section>
-<section class="week"><h2>неделя</h2><div class="days">
-<div class="day"><h3>понедельник, 4</h3><p style="--c:#3957A3">1. действие<small>40 мин, мини: за 5 минут</small></p></div>
-</div></section>
-<section class="way"><h2>12 недель</h2><div class="days"><div><h3>недели 1–4</h3><p>что уже есть к концу этапа</p></div></div></section></html>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>планер на 12 недель</title><style>
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.4 Arial,Helvetica,sans-serif;color:#24273B;background:#EEF1F2;text-transform:lowercase}
+.blog{--c:#3957A3;--f:url(https://actaacf-max.github.io/planner/f/blog.webp)}.body{--c:#D9798C;--o:#24273B;--f:url(https://actaacf-max.github.io/planner/f/body.webp)}.money{--c:#5E7F1F;--f:url(https://actaacf-max.github.io/planner/f/money.webp)}.love{--c:#833945;--f:url(https://actaacf-max.github.io/planner/f/love.webp)}.friends{--c:#C98A1E;--o:#24273B;--f:url(https://actaacf-max.github.io/planner/f/friends.webp)}.study{--c:#7B5AA6;--f:url(https://actaacf-max.github.io/planner/f/study.webp)}.rest{--c:#4FA3DB;--o:#24273B;--f:url(https://actaacf-max.github.io/planner/f/rest.webp)}
+section{padding:40px max(20px,calc(50% - 540px))}h1,h2,h3{letter-spacing:-.05em;line-height:.95}h1{font-size:clamp(46px,8vw,80px);margin:14px 0}h2{font-size:clamp(36px,5vw,54px);margin-bottom:10px}h3{font-size:21px;line-height:1.1}h2+p{max-width:56ch;margin-bottom:22px}small{font-size:14px}i{font-style:normal;text-transform:none}
+.top{background:#4F242B;color:#F1ECEA;display:grid;grid-template-columns:1fr min(34%,240px);gap:20px}.top>b{margin:-40px 0;min-height:340px;background:url(https://actaacf-max.github.io/planner/f/me.webp) 50% 20%/cover}
+.path{background:#3A435B;color:#EDF1F4}.lane{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-bottom:26px}.lane small:last-child{text-align:right;color:#CFE3F3}.lane span{justify-self:end;white-space:nowrap}.lane i{font-weight:700;font-size:20px}
+.w{grid-column:1/3;height:34px;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17C15 6 30 28 50 17S85 6 100 17' fill='none' stroke='%23EDF1F4' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0/100% 100%}
+.w:before{content:"";position:absolute;inset:0;background:var(--c);clip-path:inset(0 calc(100% - var(--p)) 0 0);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 34' preserveAspectRatio='none'%3E%3Cpath d='M0 10C15 0 30 20 50 11S85 2 100 14V20C85 12 70 16 50 23S15 12 0 24Z'/%3E%3C/svg%3E") 0/100% 100%;-webkit-mask:var(--m);mask:var(--m)}
+.w:after{content:"";position:absolute;width:28px;height:28px;top:3px;left:clamp(0px,calc(var(--p) - 14px),calc(100% - 28px));background:#EDF1F4;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.ask{background:#263968;color:#EDF1F4}.ask li{margin:0 0 14px 1.1em;font-size:19px;max-width:44ch}.ask small{display:block;color:#CFE3F3}
+.row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;max-width:760px}.row b{grid-column:1/8;font-weight:400}.row i{background:#FAFBFB;border:1px solid #CBD3D8;text-align:center;padding:8px 0;color:#565C70}.row .on{background:var(--c);color:var(--o,#fff);border-color:var(--c)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px;margin-top:26px}.day{background:#FAFBFB;border:1px solid #CBD3D8;padding:12px}.day h3{display:flex;justify-content:space-between}.day h3 small,.day>small{color:#565C70;letter-spacing:0}.day p{hyphens:auto;overflow-wrap:anywhere;background:color-mix(in srgb,var(--c) 22%,#fff);border-left:5px solid var(--c);padding:9px 10px;margin-top:8px}.day p small{display:block}.day .ok{background:var(--c);color:var(--o,#fff)}
+.way{background:#A4BCC8}.weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;list-style:none;margin:20px 0 26px;counter-reset:n}.weeks li{height:110px;border:1px solid #24273B;background:linear-gradient(0deg,#3957A3 var(--h,0%),transparent 0);counter-increment:n;position:relative;margin-bottom:22px}.weeks li:after{content:counter(n);position:absolute;top:100%;left:0;right:0;text-align:center;font-size:13px;padding-top:4px}.weeks .now{outline:3px solid #4F242B}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 26px;margin-top:30px}.goal>b{min-height:210px;background:var(--c) var(--f) center/cover}.goal p{margin:6px 0 12px}details{border-top:1px solid #24273B;padding:10px 0}summary{font-weight:700;cursor:pointer}details ul{list-style:none;border-left:3px solid var(--c);margin:8px 0 0 4px;padding-left:14px}details li{padding:4px 0}
+.end{background:#4F242B;color:#F1ECEA}
+.end p{max-width:56ch;margin-bottom:14px}.end .call{font-size:24px}
+@media(max-width:600px){.days{grid-template-columns:1fr}.goal>b{min-height:170px}}
+</style></head><body>
+<section class="top"><div><p>черновик, неделя 1 из 12, 4–10 января</p><h1>сделано<br>0 из 6</h1><p>одна мысль недели</p></div><b></b></section>
+<section class="path"><div class="lane blog" style="--p:0%"><h3>название цели</h3><span>0% пути</span><div class="w"></div><small><i>А</i> как сейчас</small><small><i>Б</i> через 12 недель</small></div></section>
+<section class="ask"><h2>осталось уточнить</h2><p>ответь на эти вопросы в чате, где открыт планер, можно голосом. я сразу всё обновлю.</p><ol><li>вопрос, от которого меняется план?<small>вариант, вариант или вариант</small></li></ol></section>
+<section><h2>расписание</h2><p>цветом отмечены дни, когда занимаемся этой сферой.</p>
+<div class="row blog"><b>блог</b><i>пн</i><i class="on">вт</i><i>ср</i><i class="on">чт</i><i>пт</i><i>сб</i><i>вс</i></div>
+<div class="days"><div class="day"><h3>пн <small>4.01</small></h3><p class="blog">1. действие<small>утром, 40 мин. мини: то же за 5 минут</small></p></div><div class="day"><h3>вт <small>5.01</small></h3><small>свободный день</small></div></div></section>
+<section class="way"><h2>12 недель</h2><p>столбик показывает, сколько из задуманного сделано. хорошая неделя это 80%, не сто.</p><ol class="weeks"><li class="now" style="--h:0%"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><div class="three"><div><h3>недели 1–4</h3><p>что уже есть к концу этапа</p></div></div></section>
+<section><h2>карта пути</h2><p>нажми на направление, внутри шаги.</p><div class="goal blog"><b></b><div><h3>название цели</h3><p>зачем: одной фразой</p><details><summary>направление</summary><ul><li>шаг</li><li>шаг</li></ul></details></div></div></section>
+<section class="end"><h2>что дальше</h2><p>напиши в чат ответы на вопросы и что поправить. если всё нравится, напиши «да».</p><h2>как меня найти</h2><p class="call">открой наш чат и напиши «планер». пришлю свежую страницу со всеми отметками.</p><p>чтобы чат не потерялся, назови его «мой планер» и закрепи. в других чатах меня нет.</p></section>
+</body></html>
 ```</script>
 <script>
 {
@@ -847,7 +863,7 @@ hours:a=>`<h1>Сколько времени есть на самом деле?</
 days:a=>`<h1>Что в какие дни?</h1><p>У каждой сферы свой цвет. Отметь дни, когда хочешь ею заниматься: в другие дни задач оттуда не будет.</p>${grid(a.pick,s=>aDays(a,s),'data-t')}${a.pick.some(s=>aDays(a,s).some(d=>!a.hours[d-1]))?'<p class="soft">Если в какой-то день времени по плану нет, но сфера отмечена, туда попадут только редкие встречи и события.</p>':''}`,
 when:a=>`<h1>Когда легче работается?</h1><div class="opts h">${TIMES.map((t,i)=>`<button data-t="time" data-i="${i}" aria-pressed="${a.time===i}">${t}</button>`).join('')}</div><h3>Как с тобой говорить?</h3><div class="opts h">${TONES.map((t,i)=>`<button data-t="tone" data-i="${i}" aria-pressed="${a.tone===i}">${t}</button>`).join('')}</div><div class="fld"><label><b>С какого понедельника начинаем?</b><input type="date" id="q-start" value="${a.start}"></label></div>`,
 slip:a=>`<h1>Как ты обычно сходишь с дистанции?</h1><p>Все сходят, у каждого свой способ. План будет построен так, чтобы его обойти.</p><div class="opts">${SLIPS.map((s,i)=>`<button data-t="slip" data-i="${i}" aria-pressed="${a.slip===i}">${s[0]}<small>${s[1]}</small></button>`).join('')}</div>`,
-end:a=>`<h1>${a.name?esc(a.name)+', всё':'Всё'} готово</h1>${waitMsg?`<div class="row wait" style="font-size:22px">${star}<span id="wm">${esc(waitMsg)}</span></div>`:`${sample?'<p>Claude задаст несколько вопросов по каждой цели, покажет карту, как к ней идти, и после твоих правок соберёт первую неделю. Можно и по-другому: скопировать запрос в любую нейронку и вставить её ответ.</p>':''+(SITE?'<ol class="ol st"><li>Скопируй запрос. Внутри твои ответы и вся методика.</li><li>Открой ChatGPT или другую нейронку, начни новый чат и вставь.</li><li>Она сразу сделает твой личный планер: цели, маршрут и дела по дням. Поправь, что не нравится, и дальше она ведёт тебя по нему все двенадцать недель. Сюда возвращаться не нужно, просто закрепи чат.</li></ol>':'<ol class="ol st"><li>Скопируй запрос и вставь его в ChatGPT или другую нейронку.</li><li>Ответь на её вопросы, посмотри карту пути, поправь и напиши «да».</li><li>Она пришлёт план блоком кода. Скопируй его, вернись на эту страницу и нажми «Вставить ответ».</li></ol>')}<div class="row">${sample?'<button class="btn" data-t="ai">Продолжить</button>':''}<button class="btn ${sample?'o':''}" data-t="copy">Скопировать запрос</button>${SITE?'<a class="btn o" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT</a>':'<button class="btn o" data-t="paste">Вставить ответ</button>'}</div>`}${errMsg?`<p class="err">${esc(errMsg)}</p>`:''}`};
+end:a=>`<h1>${a.name?esc(a.name)+', всё':'Всё'} готово</h1>${waitMsg?`<div class="row wait" style="font-size:22px">${star}<span id="wm">${esc(waitMsg)}</span></div>`:`${sample?'<p>Claude задаст несколько вопросов по каждой цели, покажет карту, как к ней идти, и после твоих правок соберёт первую неделю. Можно и по-другому: скопировать запрос в любую нейронку и вставить её ответ.</p>':''+(SITE?'<ol class="ol st"><li>Скопируй запрос. Внутри твои ответы и вся методика.</li><li>Открой ChatGPT или другую нейронку, начни новый чат и вставь.</li><li>Она сразу сделает твой личный планер: цели, маршрут и дела по дням. Поправь, что не нравится, и дальше она ведёт тебя по нему все двенадцать недель. Сюда возвращаться не нужно.</li><li>Назови этот чат «мой планер» и закрепи. Захочешь посмотреть план, открой чат и напиши «планер».</li></ol>':'<ol class="ol st"><li>Скопируй запрос и вставь его в ChatGPT или другую нейронку.</li><li>Ответь на её вопросы, посмотри карту пути, поправь и напиши «да».</li><li>Она пришлёт план блоком кода. Скопируй его, вернись на эту страницу и нажми «Вставить ответ».</li></ol>')}<div class="row">${sample?'<button class="btn" data-t="ai">Продолжить</button>':''}<button class="btn ${sample?'o':''}" data-t="copy">Скопировать запрос</button>${SITE?'<a class="btn o" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT</a>':'<button class="btn o" data-t="paste">Вставить ответ</button>'}</div>`}${errMsg?`<p class="err">${esc(errMsg)}</p>`:''}`};
 function drawTest(){
   mkSteps();si=clamp(si,0,steps.length-1);const s=steps[si],a=A(),n=steps.length-1;test.style.setProperty('--p',si/n);test.dataset.k=s.k;
   test.innerHTML=`<div class="w tt"><div class="logo">${$('#bar .logo').innerHTML}</div>${si?`<span>${si} из ${n}</span>${waitMsg?'':'<button class="lnk home" data-t="home">← На первую страницу</button>'}`:''}</div>${s.s?s.s!==sph(s.s)&&pic(sph(s.s)+' 2')||pic(sph(s.s)):pic(s.k)}<div class="w step">${VIEW[s.k](a,s)}</div>${si&&!waitMsg?`<div class="nav"><div class="w row"><button class="btn o" data-t="back">Назад</button>${s.k!=='end'?`<button class="btn" data-t="go" id="q-go" ${s.ok&&!s.ok()?'disabled':''}>Дальше</button>`:''}</div></div>`:''}`}
