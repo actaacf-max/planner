@@ -325,6 +325,7 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 @media(max-width:900px){#test:not([data-k=hi]) .tt{flex-wrap:wrap;gap:4px 16px;padding-block:22px 0}#test .tt .home{width:100%;text-align:left}#test>.pic~.step{padding-top:36px}}
 .call.qa>div{width:100%}
 .call.qa ol{margin:18px 0 0;padding-left:1.2em}.call.qa li{margin-bottom:12px;font-size:19px;max-width:44ch}.call.qa small{display:block;font-size:15px;opacity:.8}.how{margin-top:26px;max-width:60ch;padding-top:16px;border-top:1px solid var(--line)}.rw{margin-top:26px}.rw dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 26px;margin-top:10px}.rw dt{font-size:15px;opacity:.75}
+.told{margin-top:12px;max-width:60ch}.told .lnk{font-size:inherit;text-align:left}
 </style>
 </head>
 <body>
@@ -352,7 +353,7 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 <script type="application/json" id="seed">null</script>
 <script type="text/plain" id="rules">Ты мой агент на 12 недель. Ниже мои ответы на тест, методика и правила. Твоя первая задача: сразу, в первом же сообщении, собрать мне план и дать личную ссылку на мой планер. Это страница, на которой видно всё, о чём мы договорились. Она уже готова и лежит в интернете, а план и отметки ты записываешь прямо в адрес ссылки. Дальше ты ведёшь меня все 12 недель в этом чате: я рассказываю тебе, ты обновляешь планер.
 
-Планер только показывает, заполнить или отметить в нём ничего нельзя. Поэтому всё, что я говорю, сразу переноси в ссылку и ставь её последней строкой каждого ответа. Не проси меня ничего копировать и переносить. Эти правила одинаковы для ChatGPT, Claude и любой другой нейронки: страницу, код, файл, артефакт или сайт сама не делай, только ссылку.
+В планере я ставлю галочки на делах, но ты их не видишь. Поэтому, пока я не расскажу, не считай дело несделанным: спроси. Галочки не пропадут, новая ссылка их не стирает. Всё остальное меняется только через тебя: что я говорю, сразу переноси в ссылку и ставь её последней строкой каждого ответа. Не проси меня ничего копировать и переносить. Эти правила одинаковы для ChatGPT, Claude и любой другой нейронки: страницу, код, файл, артефакт или сайт сама не делай, только ссылку.
 
 # Первое сообщение
 
@@ -372,7 +373,7 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 1. Первая ссылка это черновик. Собери план из ответов теста, а то, чего не хватает, спроси.
 2. Я отвечаю или прошу поправить, ты присылаешь новую ссылку и одной-двумя строками говоришь, что изменилось. Могу прислать свою программу, список или скриншот календаря, учти их. Остались вопросы, повтори их и в чате, и в ссылке.
 3. Когда напишу «да», план согласован: пришли ссылку уже без вопросов. Где ответа нет, выбери простой вариант и скажи какой.
-4. Потом в три-четыре строки скажи, как дальше: просто пиши мне, что сделано и что нет, номерами или своими словами. Работают слова «сегодня», «итоги», «завал», «планер».
+4. Потом в три-четыре строки скажи, как дальше: дела отмечать галочками в планере, а мне рассказывать, как идёт, номерами или своими словами. Работают слова «сегодня», «итоги», «завал», «планер».
 
 # Как показывать неделю текстом
 
@@ -391,7 +392,7 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 - «завал»: оставь до конца недели только мини-версии, по одной на цель.
 - «не подходит …»: замени действие и запомни причину на следующие недели.
 - число по цели, например «вес 64»: запиши и покажи путь: было, сейчас, цель.
-- «итоги»: задай четыре вопроса по одному: что планировалось и что сделано, какие результаты, что стало понятно, что продолжаем, меняем или бросаем. Если у цели есть число, спроси, какое оно сейчас. Спроси, что уже занято на следующей неделе. Дальше иди по разделу «Как собирать следующую неделю».
+- «итоги»: сначала попроси открыть планер и назвать номера дел с галочками, потом задай четыре вопроса по одному: что планировалось и что сделано, какие результаты, что стало понятно, что продолжаем, меняем или бросаем. Если у цели есть число, спроси, какое оно сейчас. Спроси, что уже занято на следующей неделе. Дальше иди по разделу «Как собирать следующую неделю».
 - «планер», «покажи планер», «где мой план» и всё похожее: сразу пришли ссылку на текущую неделю, со всеми отметками, о которых знаешь.
 - «сводка»: пришли всё важное одним сообщением: ответы, карту, этапы, текущую неделю с отметками, числа и выводы. С ней я смогу продолжить в новом чате.
 
@@ -603,8 +604,8 @@ app.addEventListener('focusout',()=>setTimeout(()=>{if(owed&&!typing()){owed=fal
 
 /* ───── расчёты ───── */
 const tasks=w=>plan.weeks[w]?plan.weeks[w].tasks:[];
-const mark=id=>+state.done[id]||0;
-const score=(w,g)=>{const H=MY&&state.hist&&state.hist[w];if(H&&(!g||!tasks(w).length))return{n:H[0],all:H[1],p:H[1]?H[0]/H[1]:0};const t=tasks(w).filter(x=>!g||x.goal===g);return t.length?{n:t.filter(x=>mark(x.id)).length,all:t.length,p:t.filter(x=>mark(x.id)).length/t.length}:{n:0,all:0,p:0}};
+const mark=id=>+(MY&&state.mine&&id in state.mine?state.mine[id]:state.done[id])||0; // mine: галочки, поставленные в самом планере по ссылке
+const score=(w,g)=>{const H=MY&&state.hist&&state.hist[w];if(H&&(!g||!tasks(w).length)&&H[0]>=tasks(w).filter(x=>mark(x.id)).length)return{n:H[0],all:H[1],p:H[1]?H[0]/H[1]:0};const t=tasks(w).filter(x=>!g||x.goal===g);return t.length?{n:t.filter(x=>mark(x.id)).length,all:t.length,p:t.filter(x=>mark(x.id)).length/t.length}:{n:0,all:0,p:0}};
 const weekNo=()=>Math.floor(Math.round((today()-pd(plan.start))/864e5)/7)+1;
 const cur=()=>clamp(weekNo(),1,12);
 const rest=(s,n)=>{const c=String(s).replace(/[\u00a0\u202f]/g,' '),m=/^\s*(-?\d[\d ]*(?:[.,]\d+)?)\s*/.exec(c);return m&&num(m[1])===n?c.slice(m[0].length):s};
@@ -778,7 +779,7 @@ async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)
 function tell(text){const e=$('#tell'),b=e.querySelector('button'),s=e.querySelector('span');
   if(undoFn){if(text)s.textContent=text;b.textContent='Вернуть';b.onclick=()=>{const f=undoFn;undoFn=null;f();tell()};e.hidden=false}
   else if(demo){s.textContent='Это выдуманный пример, отметки не сохраняются';b.textContent='Собрать свой план';b.onclick=leaveDemo;e.hidden=false}else e.hidden=true}
-function foot(){$('#foot').textContent=demo?'Пример: пятая неделя из двенадцати.':where==='cloud'?'Сохраняется в твоём Claude и открывается на любом устройстве.':MY?'Планер показывает то, что ты рассказываешь нейронке. Пиши ей в чат, здесь ничего заполнять не нужно.':'Сохраняется только в этом браузере. Раз в неделю бери копию: «Ещё», потом «Скопировать план и отметки».'}
+function foot(){$('#foot').textContent=demo?'Пример: пятая неделя из двенадцати.':where==='cloud'?'Сохраняется в твоём Claude и открывается на любом устройстве.':MY?'Галочки сохраняются на этом устройстве. Всё остальное меняется в чате с нейронкой.':'Сохраняется только в этом браузере. Раз в неделю бери копию: «Ещё», потом «Скопировать план и отметки».'}
 
 /* ───── своя копия в Claude ───── */
 function mineDlg(){open(`<div class="bx"><h2>Поставь планер себе</h2><p>У тебя появится своя копия этой страницы. Claude будет задавать вопросы, рисовать карты и собирать недели прямо в ней.</p><ol class="ol"><li>Открой эту страницу в обычном браузере и войди в свой аккаунт Claude. Внутри Instagram не сработает: нажми три точки и выбери «Открыть в браузере».</li><li>Нажми на название страницы на самом верху и выбери Duplicate («Дублировать»).</li><li>Открой копию и проходи тест уже в ней. Твои цели и отметки видишь только ты.</li></ol><p class="soft">На платном тарифе план хранится в Claude и открывается с любого устройства, на бесплатном остаётся в браузере.</p><p class="soft">Нет аккаунта Claude или такой кнопки? Проходи тест здесь: в конце скопируешь запрос в любую нейронку, а её ответ вставишь сюда.</p><div class="row"><button class="btn" id="mi-go">Пройти тест здесь</button><button class="btn o" data-x>Закрыть</button></div></div>`);
@@ -847,7 +848,7 @@ hours:a=>`<h1>Сколько времени есть на самом деле?</
 days:a=>`<h1>Что в какие дни?</h1><p>У каждой сферы свой цвет. Отметь дни, когда хочешь ею заниматься: в другие дни задач оттуда не будет.</p>${grid(a.pick,s=>aDays(a,s),'data-t')}${a.pick.some(s=>aDays(a,s).some(d=>!a.hours[d-1]))?'<p class="soft">Если в какой-то день времени по плану нет, но сфера отмечена, туда попадут только редкие встречи и события.</p>':''}`,
 when:a=>`<h1>Когда легче работается?</h1><div class="opts h">${TIMES.map((t,i)=>`<button data-t="time" data-i="${i}" aria-pressed="${a.time===i}">${t}</button>`).join('')}</div><h3>Как с тобой говорить?</h3><div class="opts h">${TONES.map((t,i)=>`<button data-t="tone" data-i="${i}" aria-pressed="${a.tone===i}">${t}</button>`).join('')}</div><div class="fld"><label><b>С какого понедельника начинаем?</b><input type="date" id="q-start" value="${a.start}"></label></div>`,
 slip:a=>`<h1>Как ты обычно сходишь с дистанции?</h1><p>Все сходят, у каждого свой способ. План будет построен так, чтобы его обойти.</p><div class="opts">${SLIPS.map((s,i)=>`<button data-t="slip" data-i="${i}" aria-pressed="${a.slip===i}">${s[0]}<small>${s[1]}</small></button>`).join('')}</div>`,
-end:a=>`<h1>${a.name?esc(a.name)+', всё':'Всё'} готово</h1>${waitMsg?`<div class="row wait" style="font-size:22px">${star}<span id="wm">${esc(waitMsg)}</span></div>`:`${sample?'<p>Claude задаст несколько вопросов по каждой цели, покажет карту, как к ней идти, и после твоих правок соберёт первую неделю. Можно и по-другому: скопировать запрос в любую нейронку и вставить её ответ.</p>':''+(SITE?'<ol class="ol st"><li>Скопируй запрос. Внутри твои ответы и вся методика.</li><li>Открой ChatGPT или другую нейронку, начни новый чат и вставь.</li><li>Она пришлёт ссылку на твой личный планер: цели, маршрут и дела по дням. Дальше просто переписывайся с ней: рассказывай, что сделано и что нет, отвечай на вопросы. Свежий планер будет по ссылке в каждом её ответе.</li><li>Назови этот чат «мой планер» и закрепи, чтобы не потерять.</li></ol>':'<ol class="ol st"><li>Скопируй запрос и вставь его в ChatGPT или другую нейронку.</li><li>Ответь на её вопросы, посмотри карту пути, поправь и напиши «да».</li><li>Она пришлёт план блоком кода. Скопируй его, вернись на эту страницу и нажми «Вставить ответ».</li></ol>')}<div class="row">${sample?'<button class="btn" data-t="ai">Продолжить</button>':''}<button class="btn ${sample?'o':''}" data-t="copy">Скопировать запрос</button>${SITE?'<a class="btn o" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT</a>':'<button class="btn o" data-t="paste">Вставить ответ</button>'}</div>`}${errMsg?`<p class="err">${esc(errMsg)}</p>`:''}`};
+end:a=>`<h1>${a.name?esc(a.name)+', всё':'Всё'} готово</h1>${waitMsg?`<div class="row wait" style="font-size:22px">${star}<span id="wm">${esc(waitMsg)}</span></div>`:`${sample?'<p>Claude задаст несколько вопросов по каждой цели, покажет карту, как к ней идти, и после твоих правок соберёт первую неделю. Можно и по-другому: скопировать запрос в любую нейронку и вставить её ответ.</p>':''+(SITE?'<ol class="ol st"><li>Скопируй запрос. Внутри твои ответы и вся методика.</li><li>Открой ChatGPT или другую нейронку, начни новый чат и вставь.</li><li>Она пришлёт ссылку на твой личный планер: цели, маршрут и дела по дням. Дела отмечай галочками прямо в нём, а с ней просто переписывайся: отвечай на вопросы, рассказывай, как идёт. Свежий планер будет по ссылке в каждом её ответе.</li><li>Назови этот чат «мой планер» и закрепи, чтобы не потерять.</li></ol>':'<ol class="ol st"><li>Скопируй запрос и вставь его в ChatGPT или другую нейронку.</li><li>Ответь на её вопросы, посмотри карту пути, поправь и напиши «да».</li><li>Она пришлёт план блоком кода. Скопируй его, вернись на эту страницу и нажми «Вставить ответ».</li></ol>')}<div class="row">${sample?'<button class="btn" data-t="ai">Продолжить</button>':''}<button class="btn ${sample?'o':''}" data-t="copy">Скопировать запрос</button>${SITE?'<a class="btn o" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT</a>':'<button class="btn o" data-t="paste">Вставить ответ</button>'}</div>`}${errMsg?`<p class="err">${esc(errMsg)}</p>`:''}`};
 function drawTest(){
   mkSteps();si=clamp(si,0,steps.length-1);const s=steps[si],a=A(),n=steps.length-1;test.style.setProperty('--p',si/n);test.dataset.k=s.k;
   test.innerHTML=`<div class="w tt"><div class="logo">${$('#bar .logo').innerHTML}</div>${si?`<span>${si} из ${n}</span>${waitMsg?'':'<button class="lnk home" data-t="home">← На первую страницу</button>'}`:''}</div>${s.s?s.s!==sph(s.s)&&pic(sph(s.s)+' 2')||pic(sph(s.s)):pic(s.k)}<div class="w step">${VIEW[s.k](a,s)}</div>${si&&!waitMsg?`<div class="nav"><div class="w row"><button class="btn o" data-t="back">Назад</button>${s.k!=='end'?`<button class="btn" data-t="go" id="q-go" ${s.ok&&!s.ok()?'disabled':''}>Дальше</button>`:''}</div></div>`:''}`}
@@ -1083,24 +1084,28 @@ function takeLink(h){ // та же ссылка второй раз ничего
   else state=EMPTY();
   plan=n;L.here.forEach(w=>(plan.weeks[w]?plan.weeks[w].tasks:[]).forEach(t=>{delete state.done[t.id]}));   // главное то, что знает чат
   state.hist={...state.hist,...L.hist};state.reviews={...state.reviews,...L.revs};for(const[w,a,b]of L.marks){const T=plan.weeks[+w]?plan.weeks[+w].tasks:[];[[a,2],[b,1]].forEach(([l,v])=>String(l||'').split(/\D+/).filter(Boolean).forEach(i=>{const t=T[+i-1];if(t)state.done[t.id]=v}))}
+  const M=state.mine||{};for(const id in M)if((+state.done[id]||0)===M[id])delete M[id];   // про это чат уже знает
   for(const[g,v]of L.vals){const G=plan.goals[+g-1],x=numS(v);if(G&&x!==null)(state.metrics[G.id]=state.metrics[G.id]||{})[iso(today())]=x}
   seeW=null;LS.set('qs',L.qs);LS.set('src',h);mirror();if(!L.end)setTimeout(()=>toast('Ссылка пришла не целиком. Попроси в чате прислать её ещё раз'),600);return true}
 function openMy(){
   const h=location.hash;if(/^#1/.test(h)&&(h!==LS.get('src')||!plan))takeLink(h);
   if(!plan){location.replace('../');return}
   boot()}
-/* планер только показывает: человек всё пишет нейронке, она присылает ссылку со свежими отметками */
+/* в планере только смотрят и ставят галочки, всё остальное человек пишет нейронке, и она присылает новую ссылку */
 const noOf=(id,w)=>tasks(w).findIndex(t=>t.id===id)+1;
 function askBox(){const L=LS.get('qs')||[];return L.length?`<div class="call qa"><div><h3>Осталось уточнить</h3><p>Ответь на эти вопросы нейронке в чате, можно голосом.</p><ol>${L.map(x=>`<li>${esc(x.q)}${x.v?`<small>${esc(x.v)}</small>`:''}</li>`).join('')}</ol></div></div>`:''}
-function howBox(on){return`<p class="how">${on?'Чтобы отметить сделанное, напиши нейронке в чат номер действия: «сделано 1». Или расскажи своими словами, как прошёл день.':'Что поменять, напиши нейронке в чат своими словами.'} Свежий планер всегда по последней ссылке в чате.</p>`}
+/* галочки, о которых в чате ещё не говорили: их видно строкой, которую можно просто сказать */
+const untold=()=>{const M=state.mine||{},w=cur(),n=v=>tasks(w).map((t,i)=>M[t.id]===v?i+1:0).filter(Boolean).join(', ');return[[2,'сделано'],[1,'мини'],[0,'не сделано']].map(([v,s])=>n(v)&&s+' '+n(v)).filter(Boolean).join('; ')};
+function howBox(on){const u=untold();return`<p class="how">${on?'Нажимай на дела, чтобы отметить сделанное. Поменять план можно в чате с нейронкой, своими словами.':'Что поменять, напиши нейронке в чат своими словами.'} Свежий планер всегда по последней ссылке в чате.</p>${on&&u?`<p class="told">Нейронка этих отметок не видит. Когда будешь с ней говорить, скажи: <button class="lnk" data-a="said">«${u}»</button></p>`:''}`}
 if(MY){
   addEventListener('hashchange',()=>{if(/^#1/.test(location.hash)){openMy();scrollTo(0,0)}});
   const more=$('#bar [data-a=settings]');if(more)more.remove();
   taskRow=(t,w,late)=>{const d=mark(t.id),g=goal(t.goal);
-    return`<div class="task d${d}" style="${sc(g.sphere)}"><span class="ck" role="img" aria-label="${d?'Сделано':'Не сделано'}">${star}</span><div><span class="tx">${noOf(t.id,w)}. ${esc(t.text)}</span><span class="mt">${dot(g.sphere)}${esc(g.title)}, ${t.min} мин${late?', стояло на '+['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'][t.day-1]:''}</span>${t.mini?`<span class="mt">${d===1?'Сделана мини-версия':'Мини'}: ${esc(t.mini)}</span>`:''}</div></div>`};
+    return`<div class="task d${d}" style="${sc(g.sphere)}"><button class="ck" data-a="tick" data-id="${t.id}" aria-pressed="${d>0}" aria-label="Сделано: ${esc(t.text)}">${star}</button><div><span class="tx">${noOf(t.id,w)}. ${esc(t.text)}</span><span class="mt">${dot(g.sphere)}${esc(g.title)}, ${t.min} мин${late?', стояло на '+['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'][t.day-1]:''}</span>${t.mini?`<span class="mt">Мини: ${esc(t.mini)}</span>`:''}</div>${t.mini&&d!==2?`<button class="mini" data-a="mini" data-id="${t.id}" aria-pressed="${d===1}">${d===1?'Мини сделано':'Сделать мини'}</button>`:''}</div>`};
+  const put=(id,v)=>setState({mine:{[id]:v}});acts.tick=e=>put(e.id,mark(e.id)?0:2);acts.mini=e=>put(e.id,mark(e.id)===1?0:1);acts.said=()=>copy(untold(),'Скопировано, можно вставить в чат');
   const week0=drawWeek,goals0=drawGoals;
   drawWeek=()=>{week0();const v=seeW||cur();$('#wk').querySelectorAll('.add').forEach(b=>b.remove());
-    $('#wk').querySelectorAll('button.t').forEach(b=>{const d=document.createElement('div');d.className=b.className;d.style.cssText=b.style.cssText;d.textContent=noOf(b.dataset.id,v)+'. '+b.textContent;b.replaceWith(d)});
+    $('#wk').querySelectorAll('button.t').forEach(b=>{b.dataset.a='tick';b.setAttribute('aria-pressed',mark(b.dataset.id)>0);b.textContent=noOf(b.dataset.id,v)+'. '+b.textContent});
     $('#rt').querySelectorAll('p,.row').forEach(e=>e.remove());const r=$('#rt .rh');if(r)r.inert=true};
   drawFix=()=>{$('#fx').innerHTML=''};
   drawGoals=()=>{goals0();$('#gl').querySelectorAll('form,[data-a=goal]').forEach(e=>e.remove())};
