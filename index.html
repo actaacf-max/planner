@@ -365,6 +365,8 @@ body,button,select,dialog,.nd textarea,::placeholder{text-transform:lowercase}
 @media(max-width:640px){#story .btn{padding-inline:14px;font-size:16px;white-space:nowrap}}
 .vpn{max-width:52ch}.vpn a{color:inherit;font-weight:600;text-underline-offset:4px}
 @media(max-width:900px){#test:not([data-k=hi]) .wks{display:none}}
+@media(max-width:640px){.by,.byl b{font-size:clamp(13px,4.3vw,17px)}.tt{column-gap:12px}#test[data-k=end] .lnk{white-space:normal;text-align:left}}@media(max-width:360px){#story .btn{white-space:normal}}
+@media(max-width:370px){.pt strong{font-size:30px}}
 </style>
 </head>
 <body>
@@ -570,6 +572,12 @@ const ADVISE=4; // больше можно, просто честно преду
 const D7=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],D7L=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
 const $=s=>document.querySelector(s),app=$('#app'),test=$('#test'),dlg=$('#dlg');
 const escUp=s=>esc(s).replace(/(точк[а-яё]*\s)([АБ])(?![А-Яа-яёЁ])/gi,'$1<i class="up">$2</i>'); // точки А и Б остаются большими
+// перенос строк: предлоги, союзы и другие короткие слова уходят на строку к следующему слову, тире и «же, ли, бы» остаются с предыдущим
+const NB='\u00a0',SHORT=/^(?:[а-яёa-z]{1,2}|без|для|над|под|при|про|или|что|как|чем|где|это|все|всё|из-за|из-под)$/i,BACK=/^(?:же|ли|бы|ж|б|л)$/i;
+const tie=s=>{const a=s.split(/([ \n]+)/);for(let i=1;i<a.length;i+=2){const p=a[i-1],n=a[i+1],w=p.split(NB).pop().replace(/^[«„"(\[]+/,'');if(!p)continue;
+  if(/^[—–]/.test(n)||BACK.test(n.replace(/[.,!?:;»)]+$/,''))||SHORT.test(w)&&!BACK.test(w)||/^\d{1,3}$/.test(w)&&!/^\d/.test(n)&&!/\d\u00a0\d+$/.test(p)&&!/\d$/.test(a[i-3]||''))a[i]=NB;else if(/^\d{1,3}$/.test(w)&&/^\d{3}\b/.test(n))a[i]=NB}return a.join('')};
+const tieAll=n=>{if(n.nodeType===3){const e=n.parentElement;if(e&&!e.closest('script,style,textarea,pre,code,option')&&/[ \n]/.test(n.data)&&n.data.trim()){const s=tie(n.data);if(s!==n.data)n.data=s}}else if(n.nodeType===1)for(const c of[...n.childNodes])tieAll(c)};
+tieAll(document.body);new MutationObserver(l=>{for(const m of l)if(m.type==='characterData')tieAll(m.target);else m.addedNodes.forEach(tieAll)}).observe(document.body,{childList:true,subtree:true,characterData:true});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const star='<svg class="star" aria-hidden="true"><use href="#st"/></svg>';
 const sc=s=>{let i=SPHERES.indexOf(s);if(i<0){const u=plan?[...new Set(plan.goals.map(g=>g.sphere))].filter(x=>!SPHERES.includes(x)):[];const free=COL.map((_,k)=>k).filter(k=>!plan||!plan.goals.some(g=>g.sphere===SPHERES[k]));i=free[Math.max(0,u.indexOf(s))%Math.max(1,free.length)]||0}return`--c:${COL[i][0]};--on:${COL[i][1]}`};
@@ -1118,7 +1126,7 @@ function pickFile(to,kind){const i=document.createElement('input');i.type='file'
     if(!pics.length&&!txt.length)return toast('Такой файл не прочитаю. Подойдёт скриншот или текст');
     for(const f of txt)putText(to,str(await f.text(),5000),'\n');
     if(!pics.length)return;
-    const b=document.querySelector(`[data-clip="${to}"]`),t=b&&b.textContent;const lim=sample&&sample.limits?await sample.limits().catch(()=>null):null;
+    const b=document.querySelector(`[data-clip="${to}"]`),t=b&&b.textContent.replace(/\u00a0/g,' ');const lim=sample&&sample.limits?await sample.limits().catch(()=>null):null;
     if(!sample||!(lim&&lim.images))return toast('Картинки здесь не читаются. Впиши текстом');
     if(b){b.textContent='Читаю картинку…';b.disabled=true}
     try{const r=await sample(kind==='cal'?`Это скриншот моего календаря. Выпиши занятое время на неделю ${plan?range(seeW||cur()):''}: по строке на событие, «день недели, с какого по какое время, что». Только то, что видно, ничего не додумывай. Если дни или время не читаются, так и скажи. Без вступлений.`:'Это моя программа, план или список. Перепиши текст с картинки как есть, построчно, ничего не добавляя и не советуя. Неразборчивое отметь. Без вступлений.',{images:await Promise.all(pics.map(shrink)),cache:false});
